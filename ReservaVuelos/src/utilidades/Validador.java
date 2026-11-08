@@ -2,6 +2,7 @@ package utilidades;
 
 import java.util.regex.Pattern;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Validador {
 
@@ -53,6 +54,14 @@ public class Validador {
         validarObjetoObligatorio(fecha, nombreCampo);
         if (fecha.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar en el futuro");
+        }
+        return fecha;
+    }
+
+    public static LocalDateTime exigirFechaHoraFutura(LocalDateTime fecha, String nombreCampo) {
+        validarObjetoObligatorio(fecha, nombreCampo);
+        if (fecha.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar en el pasado");
         }
         return fecha;
     }
