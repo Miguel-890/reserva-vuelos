@@ -16,6 +16,7 @@ public enum TamanoAvion {
     public int getFilas() {
         return filas;
     }
+
     public int getColumnas() {
         return columnas;
     }
