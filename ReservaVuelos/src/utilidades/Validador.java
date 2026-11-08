@@ -1,12 +1,17 @@
 package utilidades;
 
 import java.util.regex.Pattern;
-import java.util.regex.Matcher;
+import java.time.LocalDate;
 
 public class Validador {
 
-    public static String validarAtributoObligatorio(String valor, String nombreAtributo) {
+    private static final Pattern CORREO
+            = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}");
 
+    private Validador() { //Clase de Utilidades: No tiene que ser instanciada
+    }
+
+    public static String validarAtributoObligatorio(String valor, String nombreAtributo) {
         if (valor == null || valor.isBlank()) {
             throw new IllegalArgumentException("El campo: " + nombreAtributo + " no puede ser nulo ni vacío");
         }
@@ -23,9 +28,6 @@ public class Validador {
         }
         return valor;
     }
-
-    private static final Pattern CORREO
-            = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}");
 
     public static boolean esCorreoValido(String texto) {
         if (texto == null || texto.length() > 254) {
@@ -45,6 +47,14 @@ public class Validador {
         if (password == null || password.isBlank()) {
             throw new IllegalArgumentException("El campo contraseña no puede ser nulo ni vacío");
         }
+    }
+
+    public static LocalDate exigirFechaNoFutura(LocalDate fecha, String nombreCampo) {
+        validarObjetoObligatorio(fecha, nombreCampo);
+        if (fecha.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("El campo " + nombreCampo + " no puede estar en el futuro");
+        }
+        return fecha;
     }
 
 }

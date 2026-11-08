@@ -23,3 +23,5 @@
 hs_err_pid*
 replay_pid*
 /ReservaVuelos/nbproject/private/
+/ReservaVuelos/build/
+/ReservaVuelos/dist/

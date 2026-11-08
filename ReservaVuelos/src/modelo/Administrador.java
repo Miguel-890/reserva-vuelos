@@ -1,5 +1,7 @@
 package modelo;
 
+import utilidades.Validador;
+
 public class Administrador extends Usuario {
 
     private NivelAcceso nivelAcceso;
@@ -10,14 +12,15 @@ public class Administrador extends Usuario {
         super(primerNombre, segundoNombre, primerApellido, segundoApellido, tipoDocumento, numeroDocumento,
                 correo, passwordPlana);
 
-        if (nivelAcceso == null) {
-            throw new IllegalArgumentException("El nivel acceso no puede ser nulo");
-        }
-        this.nivelAcceso = nivelAcceso;
+        this.nivelAcceso = Validador.validarObjetoObligatorio(nivelAcceso, "Nivel de Acceso");
     }
 
     public String getCodigoAdministrador() {
         return "ADM-" + getId();
+    }
+
+    public NivelAcceso getNivelAcceso() {
+        return nivelAcceso;
     }
 
 }

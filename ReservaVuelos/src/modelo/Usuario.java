@@ -94,8 +94,12 @@ public abstract class Usuario {
         return correo;
     }
 
-    public String getIntentosLogin() {
-        return "Te quedan : " + (MAX_INTENTOS - this.intentosLogin);
+    public int getIntentosRestantes() {
+        return (Math.max(0, MAX_INTENTOS - this.intentosLogin));
+    }
+
+    public int getIntentosLogin() {
+        return intentosLogin;
     }
 
     public boolean isCuentaBloqueada() {
