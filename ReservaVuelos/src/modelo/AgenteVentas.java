@@ -10,4 +10,8 @@ public class AgenteVentas extends Usuario{
         return "AG-" + getId();
     }
     
+    @Override
+    public Rol obtenerRol() {
+        return Rol.AGENTE_VENTAS;
+    }
 }

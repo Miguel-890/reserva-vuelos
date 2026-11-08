@@ -106,4 +106,22 @@ public abstract class Usuario {
         return cuentaBloqueada;
     }
 
+    public abstract Rol obtenerRol();
+
+    public boolean iniciarSesion(String passwordIntento) {
+        if (this.cuentaBloqueada) {
+            return false;
+        }
+        if (seguridadPassword.verificarCoincidencia(passwordIntento, passwordHash)) {
+            this.intentosLogin = 0;
+            return true;
+        }
+        this.intentosLogin++;
+
+        if (this.intentosLogin >= MAX_INTENTOS) {
+            this.cuentaBloqueada = true;
+        }
+        return false;
+    }
+
 }

@@ -32,5 +32,10 @@ public class Pasajero extends Usuario {
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
+    
+    @Override
+    public Rol obtenerRol() {
+        return Rol.PASAJERO;
+    }
 
 }

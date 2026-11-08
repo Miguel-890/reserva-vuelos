@@ -23,4 +23,9 @@ public class Administrador extends Usuario {
         return nivelAcceso;
     }
 
+    @Override
+    public Rol obtenerRol() {
+        return Rol.ADMINISTRADOR;
+    }
+
 }
