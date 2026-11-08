@@ -17,7 +17,7 @@ public class Validador {
         return valor == null ? "" : valor.trim();
     }
 
-    public static <T> T validarAtributosEnum(T valor, String nombreAtributo) {
+    public static <T> T validarObjetoObligatorio(T valor, String nombreAtributo) {
         if (valor == null) {
             throw new IllegalArgumentException("El campo " + nombreAtributo + " no puede ser nulo");
         }
@@ -39,6 +39,12 @@ public class Validador {
             throw new IllegalArgumentException("El correo no tiene un formato válido");
         }
         return texto.trim().toLowerCase();
+    }
+
+    public static void exigirPasswordPresente(String password) {
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("El campo contraseña no puede ser nulo ni vacío");
+        }
     }
 
 }

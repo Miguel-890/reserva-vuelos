@@ -24,27 +24,82 @@ public abstract class Usuario {
     private boolean cuentaBloqueada = false;
     private static int contadorId = 0;
 
-
-
     public Usuario(String primerNombre, String segundoNombre, String primerApellido,
             String segundoApellido, TipoDocumento tipoDocumento, String numeroDocumento,
             String correo, String passwordPlana) {
 
         this.primerNombre = Validador.validarAtributoObligatorio(primerNombre, "Primer Nombre");
         this.segundoNombre = Validador.validarAtributoOpcional(segundoNombre);
-        this.primerApellido = Validador.validarAtributoObligatorio(primerApellido, "Apellido");
+        this.primerApellido = Validador.validarAtributoObligatorio(primerApellido, "Primer Apellido");
         this.segundoApellido = Validador.validarAtributoOpcional(segundoApellido);
-        this.tipoDocumento = Validador.validarAtributosEnum(tipoDocumento,"Tipo Documento");
+        this.tipoDocumento = Validador.validarObjetoObligatorio(tipoDocumento, "Tipo Documento");
         this.numeroDocumento = Validador.validarAtributoObligatorio(numeroDocumento, "Numero de Documento");
         this.correo = Validador.exigirCorreoValido(correo);
 
-        this.passwordHash = Validador.validarAtributoObligatorio(seguridadPassword.prepararParaGuardar(passwordPlana), "Contraseña");
+        Validador.exigirPasswordPresente(passwordPlana);
+        this.passwordHash = seguridadPassword.prepararParaGuardar(passwordPlana);
 
         this.id = ++contadorId;
     }
 
     public int getId() {
         return id;
+    }
+
+    public String getPrimerNombre() {
+        return primerNombre;
+    }
+
+    public String getSegundoNombre() {
+        return segundoNombre;
+    }
+
+    public String getNombres() {
+        String nombresCompleto = this.primerNombre;
+        if (!this.segundoNombre.isBlank()) {
+            nombresCompleto += " " + this.segundoNombre;
+        }
+        return nombresCompleto;
+    }
+
+    public String getPrimerApellido() {
+        return primerApellido;
+    }
+
+    public String getApellidos() {
+        String apellidoCompleto = this.primerApellido;
+        if (!this.segundoApellido.isBlank()) {
+            apellidoCompleto += " " + this.segundoApellido;
+        }
+        return apellidoCompleto;
+    }
+
+    public String getNombreCompleto() {
+        return getNombres() + " " + getApellidos();
+    }
+
+    public String getSegundoApellido() {
+        return segundoApellido;
+    }
+
+    public TipoDocumento getTipoDocumento() {
+        return tipoDocumento;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public String getIntentosLogin() {
+        return "Te quedan : " + (MAX_INTENTOS - this.intentosLogin);
+    }
+
+    public boolean isCuentaBloqueada() {
+        return cuentaBloqueada;
     }
 
 }
