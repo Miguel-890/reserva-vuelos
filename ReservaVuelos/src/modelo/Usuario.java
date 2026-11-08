@@ -1,6 +1,7 @@
 package modelo;
 
 import seguridad.SeguridadPassword;
+import utilidades.Validador;
 
 public abstract class Usuario {
 
@@ -12,7 +13,7 @@ public abstract class Usuario {
 
     private TipoDocumento tipoDocumento;
     private String numeroDocumento;
-    
+
     private SeguridadPassword seguridadPassword = new SeguridadPassword();
     protected String correo;
     private String passwordHash;
@@ -23,28 +24,27 @@ public abstract class Usuario {
     private boolean cuentaBloqueada = false;
     private static int contadorId = 0;
 
+
+
     public Usuario(String primerNombre, String segundoNombre, String primerApellido,
             String segundoApellido, TipoDocumento tipoDocumento, String numeroDocumento,
             String correo, String passwordPlana) {
 
-        this.primerNombre = primerNombre;
-        this.segundoNombre = segundoNombre;
-        this.primerApellido = primerApellido;
-        this.segundoApellido = segundoApellido;
-        this.tipoDocumento = tipoDocumento;
-        this.numeroDocumento = numeroDocumento;
-        this.correo = correo;
+        this.primerNombre = Validador.validarAtributoObligatorio(primerNombre, "Primer Nombre");
+        this.segundoNombre = Validador.validarAtributoOpcional(segundoNombre);
+        this.primerApellido = Validador.validarAtributoObligatorio(primerApellido, "Apellido");
+        this.segundoApellido = Validador.validarAtributoOpcional(segundoApellido);
+        this.tipoDocumento = Validador.validarAtributosEnum(tipoDocumento,"Tipo Documento");
+        this.numeroDocumento = Validador.validarAtributoObligatorio(numeroDocumento, "Numero de Documento");
+        this.correo = Validador.exigirCorreoValido(correo);
 
-        this.passwordHash = seguridadPassword.prepararParaGuardar(passwordPlana);
-        
+        this.passwordHash = Validador.validarAtributoObligatorio(seguridadPassword.prepararParaGuardar(passwordPlana), "Contraseña");
+
         this.id = ++contadorId;
-
     }
 
     public int getId() {
         return id;
     }
-    
-    
 
 }
