@@ -72,18 +72,6 @@ public class Vuelo implements Iterable<Asiento> {
         return Collections.unmodifiableCollection(asientos).iterator();
     }
 
-    private Asiento buscarPorAsiento(String asiento) {
-        Iterator<Asiento> it = asientos.iterator();
-
-        while (it.hasNext()) {
-            Asiento actual = it.next();
-            if (actual.getNumeroAsiento().equalsIgnoreCase(asiento)) {
-                return actual;
-            }
-        }
-        return null;
-    }
-
     private Asiento buscarPorNumero(String numeroAsiento) {
         if (numeroAsiento == null) {
             return null;
