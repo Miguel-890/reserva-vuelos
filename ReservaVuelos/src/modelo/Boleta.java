@@ -37,7 +37,6 @@ public class Boleta {
         return pago.getMonto();
     }
 
-    // Devuelve el texto de la boleta; quien la llame decide si lo imprime o lo muestra
     public String generarComprobante() {
         Pasajero pasajero = pago.getReserva().getPasajero();
         Vuelo vuelo = pago.getReserva().getVuelo();
