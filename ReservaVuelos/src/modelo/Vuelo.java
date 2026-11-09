@@ -4,10 +4,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Iterator;
 
 import utilidades.Validador;
 
-public class Vuelo {
+public class Vuelo implements Iterable<Asiento> {
 
     private static int contadorVuelos = 0;
     private final String codigoVuelo;
@@ -66,4 +67,53 @@ public class Vuelo {
         return Collections.unmodifiableList(asientos);
     }
 
+    @Override
+    public Iterator<Asiento> iterator() {
+        return Collections.unmodifiableCollection(asientos).iterator();
+    }
+
+    private Asiento buscarPorAsiento(String asiento) {
+        Iterator<Asiento> it = asientos.iterator();
+
+        while (it.hasNext()) {
+            Asiento actual = it.next();
+            if (actual.getNumeroAsiento().equalsIgnoreCase(asiento)) {
+                return actual;
+            }
+        }
+        return null;
+    }
+
+    private Asiento buscarPorNumero(String numeroAsiento) {
+        if (numeroAsiento == null) {
+            return null;
+        }
+        String buscado = numeroAsiento.trim();
+
+        Iterator<Asiento> it = asientos.iterator();
+        while (it.hasNext()) {
+            Asiento actual = it.next();
+            if (actual.getNumeroAsiento().equalsIgnoreCase(buscado)) {
+                return actual;
+            }
+        }
+        return null;
+    }
+
+    public boolean reservarAsiento(String numeroAsiento) {
+        Asiento asiento = buscarPorNumero(numeroAsiento);
+        if (asiento == null) {
+            return false;
+        }
+        return asiento.reservar();
+    }
+
+    public boolean liberarAsiento(String numeroAsiento) {
+        Asiento asiento = buscarPorNumero(numeroAsiento);
+        if (asiento == null) {
+            return false;
+        }
+        asiento.liberar();
+        return true;
+    }
 }
