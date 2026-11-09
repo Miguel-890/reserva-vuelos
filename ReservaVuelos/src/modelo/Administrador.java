@@ -27,5 +27,5 @@ public class Administrador extends Usuario {
     public Rol obtenerRol() {
         return Rol.ADMINISTRADOR;
     }
-
+    
 }
