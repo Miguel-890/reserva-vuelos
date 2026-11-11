@@ -37,9 +37,11 @@ public class VueloController {
     public boolean eliminarVuelo(String codigoVuelo, Usuario ejecutor) {
         exigirAdministrador(ejecutor);
         Vuelo encontrado = buscarPorCodigo(codigoVuelo);
-        if (encontrado == null) {
+
+        if (encontrado == null || !encontrado.puedeEliminarse()) {
             return false;
         }
+
         return vuelos.eliminar(encontrado);
     }
 

@@ -27,8 +27,8 @@ public class DatosPrueba {
     }
 
     public static void cargarVuelos(Repositorio<Vuelo> vuelos) {
-        vuelos.agregar(new Vuelo("Lima", "Cusco", LocalDateTime.now().plusDays(10), TamanoAvion.PEQUENO));
-        vuelos.agregar(new Vuelo("Lima", "Arequipa", LocalDateTime.now().plusDays(15), TamanoAvion.MEDIANO));
-        vuelos.agregar(new Vuelo("Cusco", "Lima", LocalDateTime.now().plusDays(20), TamanoAvion.GRANDE));
+        vuelos.agregar(new Vuelo("Lima", "Cusco", LocalDateTime.now().plusDays(10), TamanoAvion.PEQUENO, 20));
+        vuelos.agregar(new Vuelo("Lima", "Arequipa", LocalDateTime.now().plusDays(15), TamanoAvion.MEDIANO, 100));
+        vuelos.agregar(new Vuelo("Cusco", "Lima", LocalDateTime.now().plusDays(20), TamanoAvion.GRANDE, 800));
     }
 }

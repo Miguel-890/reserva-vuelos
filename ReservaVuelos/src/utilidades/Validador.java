@@ -66,4 +66,15 @@ public class Validador {
         return fecha;
     }
 
+    public static double validarPositivo(double valor, String nombreCampo) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("El campo " + nombreCampo + " no debe de ser negativo o igual a 0");
+        }
+
+        if (Double.isNaN(valor) || Double.isInfinite(valor)) {
+            throw new IllegalArgumentException("El campo " + nombreCampo + "No puede ser Nan");
+        }
+        return valor;
+    }
+
 }

@@ -55,14 +55,14 @@ public class Reserva {
         return estado;
     }
 
-    public boolean agregarDetalle(DetalleReserva detalle) {
-        Validador.validarObjetoObligatorio(detalle, "Detalle de reserva");
-
+    public boolean agregarAsiento(String numeroAsiento) {
         if (estado != EstadoReserva.PENDIENTE) {
-            throw new IllegalStateException("Solo se pueden agregar detalles a reservas pendientes");
+            throw new IllegalStateException("Solo se pueden agregar asientos a reservas pendientes");
         }
 
-        if (!vuelo.reservarAsiento(detalle.getNumeroAsiento())) {
+        DetalleReserva detalle = new DetalleReserva(numeroAsiento, vuelo.getPrecioBase());
+
+        if (!vuelo.reservarAsiento(numeroAsiento)) {
             return false;
         }
 
@@ -88,6 +88,9 @@ public class Reserva {
 
     public boolean cancelar() {
         if (estado == EstadoReserva.CANCELADA) {
+            return false;
+        }
+        if (!vuelo.permiteCancelacionVuelo()) {
             return false;
         }
         for (DetalleReserva detalle : detalles) {
