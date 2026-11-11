@@ -1,4 +1,3 @@
-
 package modelo;
 
 import utilidades.Validador;
@@ -11,15 +10,13 @@ public class DetalleReserva {
     public DetalleReserva(String numeroAsiento, double precio) {
 
         this.numeroAsiento = Validador.validarAtributoObligatorio(
-            numeroAsiento, "Numero de Asiento"
+                numeroAsiento, "Numero de Asiento"
         );
-
         if (precio <= 0) {
             throw new IllegalArgumentException(
-                "El precio debe ser mayor a cero"
+                    "El precio debe ser mayor a cero"
             );
         }
-
         this.precio = precio;
     }
 

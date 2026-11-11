@@ -1,4 +1,3 @@
-
 package modelo;
 
 import java.util.ArrayList;
@@ -21,15 +20,15 @@ public class Reserva {
     public Reserva(Pasajero pasajero, Vuelo vuelo) {
 
         this.pasajero = Validador.validarObjetoObligatorio(
-            pasajero, "Pasajero"
+                pasajero, "Pasajero"
         );
 
         this.vuelo = Validador.validarObjetoObligatorio(
-            vuelo, "Vuelo"
+                vuelo, "Vuelo"
         );
 
-        this.codigoReserva = "RE-" +
-            String.format("%04d", ++contadorReservas);
+        this.codigoReserva = "RE-"
+                + String.format("%04d", ++contadorReservas);
 
         this.detalles = new ArrayList<>();
 
@@ -56,41 +55,45 @@ public class Reserva {
         return estado;
     }
 
-    public void agregarDetalle(DetalleReserva detalle) {
-
-        Validador.validarObjetoObligatorio(
-            detalle, "Detalle de Reserva"
-        );
+    public boolean agregarDetalle(DetalleReserva detalle) {
+        Validador.validarObjetoObligatorio(detalle, "Detalle de reserva");
 
         if (estado != EstadoReserva.PENDIENTE) {
-            throw new IllegalStateException(
-                "Solo se pueden agregar detalles a reservas pendientes"
-            );
+            throw new IllegalStateException("Solo se pueden agregar detalles a reservas pendientes");
+        }
+
+        if (!vuelo.reservarAsiento(detalle.getNumeroAsiento())) {
+            return false;
         }
 
         detalles.add(detalle);
+        return true;
     }
 
     public double calcularTotal() {
-
         double total = 0;
-
         for (DetalleReserva detalle : detalles) {
             total += detalle.getPrecio();
         }
-
         return total;
     }
 
-    public void confirmar() {
+    public boolean confirmar() {
         if (estado == EstadoReserva.PENDIENTE && !detalles.isEmpty()) {
             estado = EstadoReserva.CONFIRMADA;
+            return true;
         }
+        return false;
     }
 
-    public void cancelar() {
-        if (estado != EstadoReserva.CANCELADA) {
-            estado = EstadoReserva.CANCELADA;
+    public boolean cancelar() {
+        if (estado == EstadoReserva.CANCELADA) {
+            return false;
         }
+        for (DetalleReserva detalle : detalles) {
+            vuelo.liberarAsiento(detalle.getNumeroAsiento());
+        }
+        estado = EstadoReserva.CANCELADA;
+        return true;
     }
 }

@@ -30,7 +30,6 @@ public class Asiento {
 
     public void liberar() {
         this.disponible = true;
-        System.out.println("El Asiento " +  this.numeroAsiento + "  fue liberado");
     }
 
 }
