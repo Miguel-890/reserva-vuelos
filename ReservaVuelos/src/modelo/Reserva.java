@@ -7,7 +7,6 @@ import java.util.List;
 import utilidades.Validador;
 
 public class Reserva {
-
     private static int contadorReservas = 0;
 
     private final String codigoReserva;
@@ -19,16 +18,9 @@ public class Reserva {
 
     public Reserva(Pasajero pasajero, Vuelo vuelo) {
 
-        this.pasajero = Validador.validarObjetoObligatorio(
-                pasajero, "Pasajero"
-        );
-
-        this.vuelo = Validador.validarObjetoObligatorio(
-                vuelo, "Vuelo"
-        );
-
-        this.codigoReserva = "RE-"
-                + String.format("%04d", ++contadorReservas);
+        this.pasajero = Validador.validarObjetoObligatorio(pasajero, "Pasajero");
+        this.vuelo = Validador.validarObjetoObligatorio(vuelo, "Vuelo");
+        this.codigoReserva = "RE-" + String.format("%04d", ++contadorReservas);
 
         this.detalles = new ArrayList<>();
 
@@ -55,7 +47,7 @@ public class Reserva {
         return estado;
     }
 
-    public boolean agregarAsiento(String numeroAsiento) {
+    public boolean seleccionarAsiento(String numeroAsiento) {
         if (estado != EstadoReserva.PENDIENTE) {
             throw new IllegalStateException("Solo se pueden agregar asientos a reservas pendientes");
         }
@@ -90,7 +82,7 @@ public class Reserva {
         if (estado == EstadoReserva.CANCELADA) {
             return false;
         }
-        if (!vuelo.permiteCancelacionVuelo()) {
+        if (!vuelo.permiteCancelacionReserva()) {
             return false;
         }
         for (DetalleReserva detalle : detalles) {

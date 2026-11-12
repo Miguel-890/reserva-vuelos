@@ -97,6 +97,10 @@ public class Vuelo implements Iterable<Asiento> {
         return null;
     }
 
+    public boolean haPartido() {
+        return LocalDateTime.now().isAfter(this.fechaHoraSalida);
+    }
+
     public boolean reservarAsiento(String numeroAsiento) {
         if (haPartido()) {
             return false;
@@ -118,11 +122,7 @@ public class Vuelo implements Iterable<Asiento> {
         return true;
     }
 
-    public boolean haPartido() {
-        return LocalDateTime.now().isAfter(this.fechaHoraSalida);
-    }
-
-    public boolean permiteCancelacionVuelo() {
+    public boolean permiteCancelacionReserva() {
         LocalDateTime limite = fechaHoraSalida.minusHours(HORA_LIMITE_CANCELAR);
         return LocalDateTime.now().isBefore(limite);
     }
