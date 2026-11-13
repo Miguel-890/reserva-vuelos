@@ -3,9 +3,11 @@ package controlador;
 import java.util.Iterator;
 import utilidades.Validador;
 import modelo.Pago;
+import modelo.Pasajero;
 import modelo.Reserva;
 import static modelo.Rol.AGENTE_VENTAS;
 import modelo.Usuario;
+import modelo.Vuelo;
 import repositorio.Repositorio;
 
 public class ReservaController {
@@ -51,6 +53,27 @@ public class ReservaController {
                 break;
         }
         throw new SecurityException("Acceso denegado");
+    }
+
+    public Reserva crearReserva(Usuario ejecutor, Pasajero pasajero, Vuelo vuelo) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+        Validador.validarObjetoObligatorio(pasajero, "Pasajero");
+        Validador.validarObjetoObligatorio(vuelo, "Vuelo");
+
+        switch (ejecutor.obtenerRol()) {
+            case AGENTE_VENTAS:
+                break;
+            case PASAJERO:
+                if (pasajero.getId() != ejecutor.getId()) {
+                    throw new SecurityException("Un pasajero solo puede crear su propia reserva");
+                }
+                break;
+            default:
+                throw new SecurityException("Acceso denegado");
+        }
+        Reserva nuevo = new Reserva(pasajero, vuelo);
+        reservas.agregar(nuevo);
+        return nuevo;
     }
 
 }
