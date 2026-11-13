@@ -1,5 +1,6 @@
 package controlador;
 
+import utilidades.Validador;
 import java.util.Iterator;
 import modelo.Usuario;
 import repositorio.Repositorio;
@@ -9,7 +10,7 @@ public class LoginController {
     private final Repositorio<Usuario> usuarios;
 
     public LoginController(Repositorio<Usuario> usuarios) {
-        this.usuarios = usuarios;
+        this.usuarios = Validador.validarObjetoObligatorio(usuarios, "Usuarios");
     }
 
     public Usuario iniciarSesion(String correo, String password) {
