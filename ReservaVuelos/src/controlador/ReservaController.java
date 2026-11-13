@@ -76,4 +76,16 @@ public class ReservaController {
         return nuevo;
     }
 
+    public boolean seleccionarAsiento(Usuario ejecutor, String codigoReserva, String numeroAsiento) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+
+        Reserva reserva = buscarPorCodigo(codigoReserva);
+        if (reserva == null) {
+            return false;
+        }
+        exigirPuedeOperar(ejecutor, reserva);
+        return reserva.seleccionarAsiento(numeroAsiento);
+    }
+    
+
 }
