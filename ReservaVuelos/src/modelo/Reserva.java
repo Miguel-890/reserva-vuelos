@@ -7,6 +7,7 @@ import java.util.List;
 import utilidades.Validador;
 
 public class Reserva {
+
     private static int contadorReservas = 0;
 
     private final String codigoReserva;
@@ -79,7 +80,7 @@ public class Reserva {
     }
 
     public boolean cancelar() {
-        if (estado == EstadoReserva.CANCELADA) {
+        if (estado == EstadoReserva.CANCELADA || estado == EstadoReserva.PAGADA) {
             return false;
         }
         if (!vuelo.permiteCancelacionReserva()) {
@@ -90,5 +91,12 @@ public class Reserva {
         }
         estado = EstadoReserva.CANCELADA;
         return true;
+    }
+
+    void marcarComoPagada() {
+        if (estado != EstadoReserva.CONFIRMADA) {
+            throw new IllegalStateException("Solo se puede pagar una reserva confirmada");
+        }
+        estado = EstadoReserva.PAGADA;
     }
 }

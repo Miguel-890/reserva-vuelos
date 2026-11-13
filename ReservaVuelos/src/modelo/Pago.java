@@ -21,8 +21,8 @@ public class Pago {
         this.reserva = Validador.validarObjetoObligatorio(reserva, "Reserva");
         this.metodoPago = Validador.validarObjetoObligatorio(metodoPago, "Metodo de Pago");
 
-        if (reserva.getEstado() == EstadoReserva.CANCELADA) {
-            throw new IllegalStateException("No se puede pagar una reserva cancelada");
+        if (reserva.getEstado() != EstadoReserva.CONFIRMADA) {
+            throw new IllegalStateException("No se puede pagar una reserva confirmada");
         }
 
         double total = reserva.calcularTotal();
@@ -37,6 +37,7 @@ public class Pago {
 
         this.fechaPago = LocalDateTime.now();
         this.codigoPago = "PG-" + String.format("%04d", ++contadorPagos);
+        reserva.marcarComoPagada();
     }
 
     public String getCodigoPago() {
@@ -66,7 +67,6 @@ public class Pago {
     public boolean tieneBoleta() {
         return boleta != null;
     }
-
 
     public Boleta generarBoleta() {
         if (boleta == null) {

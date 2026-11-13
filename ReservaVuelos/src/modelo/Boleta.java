@@ -15,7 +15,7 @@ public class Boleta {
     private final Pago pago;
     private final LocalDateTime fechaEmision;
 
-    public Boleta(Pago pago) {
+    Boleta(Pago pago) {
         this.pago = Validador.validarObjetoObligatorio(pago, "Pago");
         this.fechaEmision = LocalDateTime.now();
         this.numeroBoleta = "B-" + String.format("%04d", ++contadorBoletas);
