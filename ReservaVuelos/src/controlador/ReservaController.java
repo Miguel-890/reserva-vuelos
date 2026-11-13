@@ -1,8 +1,11 @@
 package controlador;
 
+import java.util.Iterator;
 import utilidades.Validador;
 import modelo.Pago;
 import modelo.Reserva;
+import static modelo.Rol.AGENTE_VENTAS;
+import modelo.Usuario;
 import repositorio.Repositorio;
 
 public class ReservaController {
@@ -13,6 +16,41 @@ public class ReservaController {
     public ReservaController(Repositorio<Reserva> reserva, Repositorio<Pago> pago) {
         this.reservas = Validador.validarObjetoObligatorio(reserva, "Reserva");
         this.pagos = Validador.validarObjetoObligatorio(pago, "Pago");
+    }
+
+    private Reserva buscarPorCodigo(String codigoReserva) {
+        if (codigoReserva == null) {
+            return null;
+        }
+        String buscado = codigoReserva.trim();
+
+        Iterator<Reserva> it = reservas.iterator();
+        while (it.hasNext()) {
+            Reserva actual = it.next();
+            if (actual.getCodigoReserva().equalsIgnoreCase(buscado)) {
+                return actual;
+            }
+        }
+        return null;
+    }
+
+    private void exigirPuedeOperar(Usuario ejecutor, Reserva reserva) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+        Validador.validarObjetoObligatorio(reserva, "Reserva");
+
+        switch (ejecutor.obtenerRol()) {
+            case AGENTE_VENTAS:
+                return;
+
+            case PASAJERO:
+                if (reserva.getPasajero().getId() == ejecutor.getId()) {
+                    return;
+                }
+                break;
+            default:
+                break;
+        }
+        throw new SecurityException("Acceso denegado");
     }
 
 }
