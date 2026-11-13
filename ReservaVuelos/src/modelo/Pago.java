@@ -6,7 +6,7 @@ import utilidades.Validador;
 
 public class Pago {
 
-    private static final double TOLERANCIA = 0.01; 
+    private static final double TOLERANCIA = 0.01;
     private static int contadorPagos = 0;
     private final String codigoPago;
 
@@ -23,6 +23,10 @@ public class Pago {
 
         if (reserva.getEstado() != EstadoReserva.CONFIRMADA) {
             throw new IllegalStateException("No se puede pagar una reserva confirmada");
+        }
+
+        if (reserva.getVuelo().haPartido()) {
+            throw new IllegalStateException("No se puede pagar un Vuelo que ya partio");
         }
 
         double total = reserva.calcularTotal();
