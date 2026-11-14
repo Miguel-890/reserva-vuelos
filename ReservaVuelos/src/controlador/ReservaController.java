@@ -1,7 +1,10 @@
 package controlador;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.NoSuchElementException;
+import modelo.Boleta;
 import modelo.MetodoPago;
 import utilidades.Validador;
 import modelo.Pago;
@@ -31,6 +34,22 @@ public class ReservaController {
         while (it.hasNext()) {
             Reserva actual = it.next();
             if (actual.getCodigoReserva().equalsIgnoreCase(buscado)) {
+                return actual;
+            }
+        }
+        return null;
+    }
+
+    private Pago buscarPagoPorCodigo(String pagoPorCodigo) {
+        if (pagoPorCodigo == null) {
+            return null;
+        }
+        String buscado = pagoPorCodigo.trim();
+
+        Iterator<Pago> it = pagos.iterator();
+        while (it.hasNext()) {
+            Pago actual = it.next();
+            if (actual.getCodigoPago().equalsIgnoreCase(buscado)) {
                 return actual;
             }
         }
@@ -119,12 +138,51 @@ public class ReservaController {
         if (reserva == null) {
             throw new NoSuchElementException("Reserva no encontrada");
         }
-        
+
         exigirPuedeOperar(ejecutor, reserva);
-        
+
         Pago pago = new Pago(reserva, monto, metodo);
         pagos.agregar(pago);
         return pago;
+    }
+
+    public List<Reserva> listarReservas(Usuario ejecutor) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+
+        boolean verTodas;
+
+        switch (ejecutor.obtenerRol()) {
+            case AGENTE_VENTAS:
+                verTodas = true;
+                break;
+            case PASAJERO:
+                verTodas = false;
+                break;
+            default:
+                throw new SecurityException("Acceso denegado");
+        }
+
+        List<Reserva> resultado = new ArrayList<>();
+        Iterator<Reserva> it = reservas.iterator();
+
+        while (it.hasNext()) {
+            Reserva actual = it.next();
+            if (verTodas || actual.getPasajero().getId() == ejecutor.getId()) {
+                resultado.add(actual);
+            }
+        }
+        return resultado;
+    }
+
+    public Boleta emitirBoleta(Usuario ejecutor, String codigoPago) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+
+        Pago pago = buscarPagoPorCodigo(codigoPago);
+        if (pago == null) {
+            throw new NoSuchElementException("Codigo Pago inexistente");
+        }
+        exigirPuedeOperar(ejecutor, pago.getReserva());
+        return pago.generarBoleta();
     }
 
 }
