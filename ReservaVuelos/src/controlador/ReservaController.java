@@ -5,7 +5,6 @@ import utilidades.Validador;
 import modelo.Pago;
 import modelo.Pasajero;
 import modelo.Reserva;
-import static modelo.Rol.AGENTE_VENTAS;
 import modelo.Usuario;
 import modelo.Vuelo;
 import repositorio.Repositorio;
@@ -86,6 +85,31 @@ public class ReservaController {
         exigirPuedeOperar(ejecutor, reserva);
         return reserva.seleccionarAsiento(numeroAsiento);
     }
+
+    public boolean confirmarReserva(Usuario ejecutor, String codigoReserva) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+        
+        Reserva reserva = buscarPorCodigo(codigoReserva);
+        
+        if (reserva == null) {
+            return false;
+        }
+        exigirPuedeOperar(ejecutor, reserva);
+        return reserva.confirmar();
+    }
+
+    public boolean cancelarReserva(Usuario ejecutor, String codigoReserva) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+        
+        Reserva reserva = buscarPorCodigo(codigoReserva);
+        if(reserva == null) {
+            return false;
+        }
+        
+        exigirPuedeOperar(ejecutor, reserva);
+        return reserva.cancelar();
+    }
+    
     
 
 }
