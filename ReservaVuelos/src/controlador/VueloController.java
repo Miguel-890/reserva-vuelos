@@ -45,7 +45,7 @@ public class VueloController {
         return vuelos.eliminar(encontrado);
     }
 
-    private Vuelo buscarPorCodigo(String codigoVuelo) {
+    public Vuelo buscarPorCodigo(String codigoVuelo) {
         if (codigoVuelo == null) {
             return null;
         }
