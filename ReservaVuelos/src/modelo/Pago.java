@@ -22,7 +22,7 @@ public class Pago {
         this.metodoPago = Validador.validarObjetoObligatorio(metodoPago, "Metodo de Pago");
 
         if (reserva.getEstado() != EstadoReserva.CONFIRMADA) {
-            throw new IllegalStateException("No se puede pagar una reserva confirmada");
+            throw new IllegalStateException("Solo se puede pagar una reserva Confirmada");
         }
 
         if (reserva.getVuelo().haPartido()) {

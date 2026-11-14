@@ -1,6 +1,8 @@
 package controlador;
 
 import java.util.Iterator;
+import java.util.NoSuchElementException;
+import modelo.MetodoPago;
 import utilidades.Validador;
 import modelo.Pago;
 import modelo.Pasajero;
@@ -88,9 +90,9 @@ public class ReservaController {
 
     public boolean confirmarReserva(Usuario ejecutor, String codigoReserva) {
         Validador.validarObjetoObligatorio(ejecutor, "Usuario");
-        
+
         Reserva reserva = buscarPorCodigo(codigoReserva);
-        
+
         if (reserva == null) {
             return false;
         }
@@ -100,16 +102,29 @@ public class ReservaController {
 
     public boolean cancelarReserva(Usuario ejecutor, String codigoReserva) {
         Validador.validarObjetoObligatorio(ejecutor, "Usuario");
-        
+
         Reserva reserva = buscarPorCodigo(codigoReserva);
-        if(reserva == null) {
+        if (reserva == null) {
             return false;
         }
-        
+
         exigirPuedeOperar(ejecutor, reserva);
         return reserva.cancelar();
     }
-    
-    
+
+    public Pago pagarReserva(Usuario ejecutor, String codigoReserva, double monto, MetodoPago metodo) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+
+        Reserva reserva = buscarPorCodigo(codigoReserva);
+        if (reserva == null) {
+            throw new NoSuchElementException("Reserva no encontrada");
+        }
+        
+        exigirPuedeOperar(ejecutor, reserva);
+        
+        Pago pago = new Pago(reserva, monto, metodo);
+        pagos.agregar(pago);
+        return pago;
+    }
 
 }
