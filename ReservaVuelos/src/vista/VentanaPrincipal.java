@@ -41,7 +41,7 @@ public class VentanaPrincipal extends JFrame {
         this.vuelo = Validador.validarObjetoObligatorio(vuelo, "Vuelo");
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(900, 650);
+        setSize(900, 700);
         setLocationRelativeTo(null);
 
         registrar(PANEL_LOGIN, new PanelLogin(this));
