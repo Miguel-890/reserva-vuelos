@@ -6,7 +6,7 @@ import utilidades.Validador;
 import java.time.format.DateTimeFormatter;
 import java.util.Iterator;
 
-public class PanelVuelos extends javax.swing.JPanel {
+public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
 
     private final VentanaPrincipal ventana;
 
@@ -17,6 +17,7 @@ public class PanelVuelos extends javax.swing.JPanel {
 
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
+    @Override
     public void actualizar() {
         DefaultTableModel modelo = (DefaultTableModel) tblVuelos.getModel();
         modelo.setRowCount(0);

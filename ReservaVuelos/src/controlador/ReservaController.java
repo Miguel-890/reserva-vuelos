@@ -185,4 +185,25 @@ public class ReservaController {
         return pago.generarBoleta();
     }
 
+    public Pago buscarPagoDeReserva(Usuario ejecutor, String codigoReserva) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+
+        Reserva reserva = buscarPorCodigo(codigoReserva);
+        if (reserva == null) {
+            throw new NoSuchElementException("Reserva inexistente");
+        }
+
+        exigirPuedeOperar(ejecutor, reserva);
+
+        Iterator<Pago> it = pagos.iterator();
+        while (it.hasNext()) {
+            Pago actual = it.next();
+            if (actual.getReserva() == reserva) {
+                return actual;
+            }
+        }
+
+        return null;
+    }
+
 }
