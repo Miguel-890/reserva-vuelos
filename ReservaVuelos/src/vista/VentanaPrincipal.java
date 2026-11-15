@@ -49,8 +49,7 @@ public class VentanaPrincipal extends JFrame {
 
         registrar(PANEL_ASIENTOS, new PanelAsientos(this));
 
-        registrar(PANEL_MIS_RESERVAS, crearPanelProvisional("Pantalla: Mis Reservas",
-                "Ir a Gestión de Vuelos", PANEL_GESTION_VUELOS));
+        registrar(PANEL_MIS_RESERVAS, new PanelMisReservas(this));
 
         registrar(PANEL_GESTION_VUELOS, crearPanelProvisional("Pantalla: Gestión de Vuelos",
                 "Volver al Login", PANEL_LOGIN));
