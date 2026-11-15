@@ -5,6 +5,8 @@ import modelo.Vuelo;
 import utilidades.Validador;
 import java.time.format.DateTimeFormatter;
 import java.util.Iterator;
+import modelo.Pasajero;
+import modelo.Reserva;
 
 public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
 
@@ -48,9 +50,16 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
         btnCerrarSesion = new javax.swing.JButton();
         lblMensaje = new javax.swing.JLabel();
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblTitulo.setText("Vuelos Disponibles");
+        setBackground(new java.awt.Color(45, 45, 48));
 
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(235, 235, 235));
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitulo.setText("VUELOS DISPONIBLES");
+
+        tblVuelos.setBackground(new java.awt.Color(55, 55, 60));
+        tblVuelos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblVuelos.setForeground(new java.awt.Color(235, 235, 235));
         tblVuelos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -70,57 +79,69 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
                 return canEdit [columnIndex];
             }
         });
+        tblVuelos.setFillsViewportHeight(true);
+        tblVuelos.setGridColor(new java.awt.Color(75, 75, 80));
+        tblVuelos.setRowHeight(32);
+        tblVuelos.setSelectionBackground(new java.awt.Color(95, 100, 110));
+        tblVuelos.setSelectionForeground(new java.awt.Color(255, 255, 255));
         tblVuelos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblVuelos.getTableHeader().setResizingAllowed(false);
+        tblVuelos.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(tblVuelos);
 
+        btnReservar.setBackground(new java.awt.Color(215, 215, 220));
         btnReservar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnReservar.setForeground(new java.awt.Color(30, 30, 35));
         btnReservar.setText("Reservar este vuelo");
         btnReservar.addActionListener(this::btnReservarActionPerformed);
 
+        btnCerrarSesion.setBackground(new java.awt.Color(215, 215, 220));
         btnCerrarSesion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCerrarSesion.setForeground(new java.awt.Color(30, 30, 35));
         btnCerrarSesion.setText("Cerrar Sesion");
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
 
-        lblMensaje.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        lblMensaje.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblMensaje.setForeground(new java.awt.Color(230, 90, 90));
+        lblMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(84, 84, 84)
-                .addComponent(btnReservar)
+            .addComponent(lblTitulo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(82, 82, 82)
+                .addComponent(btnReservar, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(87, 87, 87))
+                .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(75, 75, 75))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(186, 186, 186)
-                        .addComponent(lblTitulo))
+                        .addGap(41, 41, 41)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 814, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 536, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(35, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(172, 172, 172))
+                        .addGap(322, 322, 322)
+                        .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addComponent(lblTitulo)
-                .addGap(40, 40, 40)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(52, 52, 52)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnReservar)
-                    .addComponent(btnCerrarSesion))
-                .addGap(42, 42, 42)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 140, Short.MAX_VALUE)
                 .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(75, Short.MAX_VALUE))
+                .addGap(34, 34, 34))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnReservar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(143, 143, 143))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -131,6 +152,26 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
             return;
         }
         String codigo = (String) tblVuelos.getValueAt(fila, 0);
+
+        Vuelo vuelo = ventana.getVuelo().buscarPorCodigo(codigo);
+        if (vuelo == null) {
+            lblMensaje.setText("El vuelo ya no existe");
+            return;
+        }
+
+        if (!(ventana.getUsuarioActual() instanceof Pasajero)) {
+            lblMensaje.setText("Solo los pasajeros pueden reservar");
+            return;
+        }
+        Pasajero pasajero = (Pasajero) ventana.getUsuarioActual();
+
+        try {
+            Reserva reserva = ventana.getReserva().crearReserva(pasajero, pasajero, vuelo);
+            ventana.setReservaActual(reserva);
+            ventana.mostrarPanel(VentanaPrincipal.PANEL_ASIENTOS);
+        } catch (RuntimeException ex) {
+            lblMensaje.setText(ex.getMessage());
+        }
     }//GEN-LAST:event_btnReservarActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
