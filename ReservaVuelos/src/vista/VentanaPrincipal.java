@@ -25,6 +25,7 @@ public class VentanaPrincipal extends JFrame {
     private final LoginController login;
     private final ReservaController reserva;
     private final VueloController vuelo;
+    private final PanelVuelos panelVuelos;
 
     private Usuario usuarioActual;
 
@@ -40,9 +41,9 @@ public class VentanaPrincipal extends JFrame {
         setLocationRelativeTo(null);
 
         contenedor.add(new PanelLogin(this), PANEL_LOGIN);
-        
-        contenedor.add(crearPanelProvisional("Pantalla: Catálogo de Vuelos",
-                "Ir a Asientos", PANEL_ASIENTOS), PANEL_VUELOS);
+
+        panelVuelos = new PanelVuelos(this);
+        contenedor.add(panelVuelos, PANEL_VUELOS);
 
         contenedor.add(crearPanelProvisional("Pantalla: Selección de Asientos",
                 "Ir a Mis Reservas", PANEL_MIS_RESERVAS), PANEL_ASIENTOS);
@@ -69,6 +70,9 @@ public class VentanaPrincipal extends JFrame {
     }
 
     public void mostrarPanel(String nombre) {
+        if (nombre.equals(PANEL_VUELOS)) {
+            panelVuelos.actualizar();
+        }
         cardLayout.show(contenedor, nombre);
     }
 
