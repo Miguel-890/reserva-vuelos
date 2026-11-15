@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import modelo.Asiento;
@@ -71,7 +70,7 @@ public class PanelAsientos extends javax.swing.JPanel implements Actualizable {
             lblTotal.setText("Total: S/ 0.00");
             lblMensaje.setText("No hay una reserva activa");
             lblEstado.setText("Estado: -");
-            
+
             btnSeleccionar.setEnabled(false);
             btnConfirmar.setEnabled(false);
             btnPagar.setEnabled(false);
@@ -166,10 +165,7 @@ public class PanelAsientos extends javax.swing.JPanel implements Actualizable {
                     usuario, reserva.getCodigoReserva(), reserva.calcularTotal(), metodo);
             Boleta boleta = controlador.emitirBoleta(usuario, pago.getCodigoPago());
 
-            // Provisional: cuando exista DialogoBoleta (Persona 3) se cambia por
-            // new DialogoBoleta((javax.swing.JFrame) ventana, boleta).setVisible(true);
-            JOptionPane.showMessageDialog(this, boleta.generarComprobante(),
-                    "Boleta", JOptionPane.INFORMATION_MESSAGE);
+            new DialogoBoleta(ventana, boleta.generarComprobante()).setVisible(true);
 
             ventana.setReservaActual(null);
             ventana.mostrarPanel(VentanaPrincipal.PANEL_VUELOS);
