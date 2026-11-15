@@ -4,9 +4,13 @@ import javax.swing.table.DefaultTableModel;
 import modelo.Vuelo;
 import utilidades.Validador;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
+import java.util.List;
 import modelo.Pasajero;
 import modelo.Reserva;
+import modelo.Usuario;
 
 public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
 
@@ -15,6 +19,7 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
     public PanelVuelos(VentanaPrincipal ventana) {
         this.ventana = Validador.validarObjetoObligatorio(ventana, "Ventana");
         initComponents();
+        cmbOrden.addActionListener(e -> actualizar());
     }
 
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -24,7 +29,27 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
         DefaultTableModel modelo = (DefaultTableModel) tblVuelos.getModel();
         modelo.setRowCount(0);
 
-        Iterator<Vuelo> it = ventana.getVuelo().listarVuelos(ventana.getUsuarioActual()).iterator();
+        List<Vuelo> lista = new ArrayList<>(
+                ventana.getVuelo().listarVuelos(ventana.getUsuarioActual()));
+
+        switch (cmbOrden.getSelectedIndex()) {
+            case 0:
+                lista.sort(Comparator.comparing(Vuelo::getCodigoVuelo));
+                break;
+            case 1:
+                lista.sort(Comparator.comparing(Vuelo::getFechaHoraSalida));
+                break;
+            case 2:
+                lista.sort(Comparator.comparing(Vuelo::getFechaHoraSalida).reversed());
+                break;
+            case 3:
+                lista.sort(Comparator.comparingDouble(Vuelo::getPrecioBase));
+                break;
+            default:
+                lista.sort(Comparator.comparingDouble(Vuelo::getPrecioBase).reversed());
+        }
+
+        Iterator<Vuelo> it = lista.iterator();
         while (it.hasNext()) {
             Vuelo v = it.next();
             modelo.addRow(new Object[]{
@@ -32,7 +57,7 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
                 v.getOrigen(),
                 v.getDestino(),
                 v.getFechaHoraSalida().format(FORMATO_FECHA),
-                v.getPrecioBase()
+                String.format("S/ %.2f", v.getPrecioBase())
             });
         }
 
@@ -49,6 +74,7 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
         btnReservar = new javax.swing.JButton();
         btnCerrarSesion = new javax.swing.JButton();
         lblMensaje = new javax.swing.JLabel();
+        cmbOrden = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(45, 45, 48));
 
@@ -105,6 +131,11 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
         lblMensaje.setForeground(new java.awt.Color(230, 90, 90));
         lblMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
+        cmbOrden.setBackground(new java.awt.Color(215, 215, 220));
+        cmbOrden.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cmbOrden.setForeground(new java.awt.Color(30, 30, 35));
+        cmbOrden.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Por defecto", "Fecha: Mas proxima primero", "Fecha: Mas lejana primero", "Precio: menor a mayor", "Precio: mayor a menor" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -123,7 +154,10 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 814, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(322, 322, 322)
-                        .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(338, 338, 338)
+                        .addComponent(cmbOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(45, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -133,7 +167,9 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
                 .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 140, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
+                .addComponent(cmbOrden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(91, 91, 91)
                 .addComponent(lblMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(34, 34, 34))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -183,6 +219,7 @@ public class PanelVuelos extends javax.swing.JPanel implements Actualizable {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnReservar;
+    private javax.swing.JComboBox<String> cmbOrden;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblMensaje;
     private javax.swing.JLabel lblTitulo;
