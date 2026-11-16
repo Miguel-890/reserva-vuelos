@@ -1,9 +1,110 @@
 package vista;
 
-public class PanelGestionVuelos extends javax.swing.JPanel {
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Iterator;
+import javax.swing.table.DefaultTableModel;
+import modelo.TamanoAvion;
+import modelo.Vuelo;
+import utilidades.Validador;
 
-    public PanelGestionVuelos() {
+public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizable {
+
+    private final VentanaPrincipal ventana;
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+    public PanelGestionVuelos(VentanaPrincipal ventana) {
+        this.ventana = Validador.validarObjetoObligatorio(ventana, "Ventana");
         initComponents();
+
+        cmbTamano.removeAllItems();
+        for (TamanoAvion t : TamanoAvion.values()) {
+            cmbTamano.addItem(t.toString());
+        }
+
+        btnCrear.addActionListener(e -> crearVuelo());
+        btnEliminar.addActionListener(e -> eliminarVuelo());
+        btnCerrarSesion.addActionListener(e -> cerrarSesion());
+    }
+
+    @Override
+    public void actualizar() {
+        DefaultTableModel modelo = (DefaultTableModel) tblVuelos.getModel();
+        modelo.setRowCount(0);
+        lblMensaje.setText("");
+
+        try {
+            Iterator<Vuelo> it = ventana.getVuelo()
+                    .listarVuelos(ventana.getUsuarioActual())
+                    .iterator();
+
+            while (it.hasNext()) {
+                Vuelo v = it.next();
+                modelo.addRow(new Object[]{
+                    v.getCodigoVuelo(),
+                    v.getOrigen(),
+                    v.getDestino(),
+                    v.getFechaHoraSalida().format(FORMATO_FECHA),
+                    String.format("S/ %.2f", v.getPrecioBase())
+                });
+            }
+        } catch (SecurityException e) {
+            lblMensaje.setText(e.getMessage());
+        }
+    }
+
+    private void crearVuelo() {
+        try {
+            String destino = txtDestino.getText();
+            String origen = txtOrigen.getText();
+            LocalDateTime fechaSalida = LocalDateTime.parse(txtFechaHora.getText().trim(), FORMATO_FECHA);
+            double precio = Double.parseDouble(txtPrecio.getText().trim());
+            TamanoAvion tamanoAvion = TamanoAvion.values()[cmbTamano.getSelectedIndex()];
+
+            Vuelo v = new Vuelo(origen, destino, fechaSalida, tamanoAvion, precio);
+            ventana.getVuelo().crearVuelo(v, ventana.getUsuarioActual());
+
+            actualizar();
+            txtOrigen.setText("");
+            txtDestino.setText("");
+            txtFechaHora.setText("");
+            txtPrecio.setText("");
+            lblMensaje.setText("Vuelo Creado");
+        } catch (DateTimeParseException ex) {
+            lblMensaje.setText("Fecha invalida. Usa dd/MM/yyyy HH:mm");
+        } catch (NumberFormatException ex) {
+            lblMensaje.setText("El precio debe de ser un número");
+        } catch (IllegalArgumentException | SecurityException ex) {
+            lblMensaje.setText(ex.getMessage());
+        }
+    }
+
+    private void cerrarSesion() {
+        ventana.setUsuarioActual(null);
+        ventana.setReservaActual(null);
+        ventana.mostrarPanel(VentanaPrincipal.PANEL_LOGIN);
+    }
+
+    private void eliminarVuelo() {
+        int fila = tblVuelos.getSelectedRow();
+        if (fila == -1) {
+            lblMensaje.setText("Selecciona un vuelo");
+            return;
+        }
+
+        String codigo = (String) tblVuelos.getValueAt(fila, 0);
+
+        try {
+            if (ventana.getVuelo().eliminarVuelo(codigo, ventana.getUsuarioActual())) {
+                actualizar();
+                lblMensaje.setText("Vuelo eliminado");
+            } else {
+                lblMensaje.setText("No se puede eliminar: tiene asientos reservados o sale en menos de 24 horas");
+            }
+        } catch (SecurityException ex) {
+            lblMensaje.setText(ex.getMessage());
+        }
     }
 
     @SuppressWarnings("unchecked")

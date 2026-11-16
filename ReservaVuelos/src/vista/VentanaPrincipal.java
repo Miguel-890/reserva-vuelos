@@ -6,9 +6,7 @@ import controlador.VueloController;
 import java.awt.CardLayout;
 import java.util.HashMap;
 import java.util.Map;
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import modelo.Reserva;
 import modelo.Usuario;
@@ -51,8 +49,7 @@ public class VentanaPrincipal extends JFrame {
 
         registrar(PANEL_MIS_RESERVAS, new PanelMisReservas(this));
 
-        registrar(PANEL_GESTION_VUELOS, crearPanelProvisional("Pantalla: Gestión de Vuelos",
-                "Volver al Login", PANEL_LOGIN));
+        registrar(PANEL_GESTION_VUELOS, new PanelGestionVuelos(this));
 
         add(contenedor);
         mostrarPanel(PANEL_LOGIN);
@@ -61,17 +58,6 @@ public class VentanaPrincipal extends JFrame {
     private void registrar(String nombre, JPanel panel) {
         paneles.put(nombre, panel);
         contenedor.add(panel, nombre);
-    }
-
-    private JPanel crearPanelProvisional(String textoEtiqueta, String textoBoton, String panelDestino) {
-        JPanel panel = new JPanel();
-        panel.add(new JLabel(textoEtiqueta));
-
-        JButton boton = new JButton(textoBoton);
-        boton.addActionListener(e -> mostrarPanel(panelDestino));
-        panel.add(boton);
-
-        return panel;
     }
 
     public void mostrarPanel(String nombrePanel) {
