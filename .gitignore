@@ -25,3 +25,4 @@ replay_pid*
 /ReservaVuelos/nbproject/private/
 /ReservaVuelos/build/
 /ReservaVuelos/dist/
+!ReservaVuelos/lib/*.jar
