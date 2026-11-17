@@ -56,8 +56,8 @@ public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizab
 
     private void crearVuelo() {
         try {
-            String destino = txtDestino.getText();
             String origen = txtOrigen.getText();
+            String destino = txtDestino.getText();
             LocalDateTime fechaSalida = LocalDateTime.parse(txtFechaHora.getText().trim(), FORMATO_FECHA);
             double precio = Double.parseDouble(txtPrecio.getText().trim());
             TamanoAvion tamanoAvion = TamanoAvion.values()[cmbTamano.getSelectedIndex()];
@@ -67,12 +67,12 @@ public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizab
 
             actualizar();
             txtOrigen.setText("");
-            txtDestino.setText("");
             txtFechaHora.setText("");
+            txtDestino.setText("");
             txtPrecio.setText("");
             lblMensaje.setText("Vuelo Creado");
         } catch (DateTimeParseException ex) {
-            lblMensaje.setText("Fecha invalida. Usa dd/MM/yyyy HH:mm");
+            lblMensaje.setText("Fecha invalida: " + ex.getMessage());
         } catch (NumberFormatException ex) {
             lblMensaje.setText("El precio debe de ser un número");
         } catch (IllegalArgumentException | SecurityException ex) {
@@ -115,9 +115,9 @@ public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizab
         jScrollPane1 = new javax.swing.JScrollPane();
         tblVuelos = new javax.swing.JTable();
         txtOrigen = new javax.swing.JTextField();
-        txtDestino = new javax.swing.JTextField();
-        txtPrecio = new javax.swing.JTextField();
         txtFechaHora = new javax.swing.JTextField();
+        txtPrecio = new javax.swing.JTextField();
+        txtDestino = new javax.swing.JTextField();
         lblOrigen = new javax.swing.JLabel();
         lblFechaHora = new javax.swing.JLabel();
         lblDestino = new javax.swing.JLabel();
@@ -239,12 +239,12 @@ public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizab
                         .addGap(81, 81, 81)
                         .addComponent(lblDestino, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(30, 30, 30)
-                        .addComponent(txtFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtDestino, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtDestino, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(81, 81, 81)
                         .addComponent(lblPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(30, 30, 30)
@@ -297,7 +297,7 @@ public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizab
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtOrigen, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDestino, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblOrigen)
                     .addComponent(lblDestino)
                     .addComponent(cmbTamano, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -305,7 +305,7 @@ public class PanelGestionVuelos extends javax.swing.JPanel implements Actualizab
                 .addGap(39, 39, 39)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblFechaHora)
-                    .addComponent(txtDestino, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblPrecio)
                     .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
