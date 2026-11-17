@@ -153,4 +153,13 @@ public abstract class Usuario {
         return false;
     }
 
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void desbloquear() {
+        this.intentosLogin = 0;
+        this.cuentaBloqueada = false;
+    }
+
 }
