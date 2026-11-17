@@ -15,6 +15,15 @@ public class Administrador extends Usuario {
         this.nivelAcceso = Validador.validarObjetoObligatorio(nivelAcceso, "Nivel de Acceso");
     }
 
+    // Reconstrucción desde MySQL
+    public Administrador(int id, String primerNombre, String segundoNombre, String primerApellido,
+            String segundoApellido, TipoDocumento tipoDocumento, String numeroDocumento, String correo,
+            String passwordHash, int intentosLogin, boolean cuentaBloqueada, NivelAcceso nivelAcceso) {
+        super(id, primerNombre, segundoNombre, primerApellido, segundoApellido, tipoDocumento, numeroDocumento,
+                correo, passwordHash, intentosLogin, cuentaBloqueada);
+        this.nivelAcceso = Validador.validarObjetoObligatorio(nivelAcceso, "Nivel de Acceso");
+    }
+
     public String getCodigoAdministrador() {
         return "ADM-" + getId();
     }
@@ -27,9 +36,5 @@ public class Administrador extends Usuario {
     public Rol obtenerRol() {
         return Rol.ADMINISTRADOR;
     }
-    
+
 }
-
-
-
-

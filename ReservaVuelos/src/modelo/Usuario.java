@@ -42,6 +42,35 @@ public abstract class Usuario {
         this.id = ++contadorId;
     }
 
+    // Constructor de reconstrucción desde MySQL (NO re-hashea ni autogenera id)
+    protected Usuario(int id, String primerNombre, String segundoNombre, String primerApellido,
+            String segundoApellido, TipoDocumento tipoDocumento, String numeroDocumento,
+            String correo, String passwordHash, int intentosLogin, boolean cuentaBloqueada) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("El ID de usuario desde BD debe ser positivo");
+        }
+        this.id = id;
+        sincronizarContadorId(id);
+
+        this.primerNombre = Validador.validarAtributoObligatorio(primerNombre, "Primer Nombre");
+        this.segundoNombre = Validador.validarAtributoOpcional(segundoNombre);
+        this.primerApellido = Validador.validarAtributoObligatorio(primerApellido, "Primer Apellido");
+        this.segundoApellido = Validador.validarAtributoOpcional(segundoApellido);
+        this.tipoDocumento = Validador.validarObjetoObligatorio(tipoDocumento, "Tipo Documento");
+        this.numeroDocumento = Validador.validarAtributoObligatorio(numeroDocumento, "Numero de Documento");
+        this.correo = Validador.exigirCorreoValido(correo);
+        this.passwordHash = Validador.validarAtributoObligatorio(passwordHash, "Password Hash");
+        this.intentosLogin = Math.max(0, intentosLogin);
+        this.cuentaBloqueada = cuentaBloqueada;
+    }
+
+    public static void sincronizarContadorId(int idLeido) {
+        if (idLeido > contadorId) {
+            contadorId = idLeido;
+        }
+    }
+
     public int getId() {
         return id;
     }

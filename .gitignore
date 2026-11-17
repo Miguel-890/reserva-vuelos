@@ -26,3 +26,4 @@ replay_pid*
 /ReservaVuelos/build/
 /ReservaVuelos/dist/
 !ReservaVuelos/lib/*.jar
+db.properties
