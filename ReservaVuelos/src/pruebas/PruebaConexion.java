@@ -1,4 +1,4 @@
-package reservavuelos;
+package pruebas;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

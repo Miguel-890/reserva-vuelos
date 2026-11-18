@@ -1,4 +1,4 @@
-package reservavuelos;
+package pruebas;
 
 import java.time.LocalDateTime;
 import modelo.TamanoAvion;

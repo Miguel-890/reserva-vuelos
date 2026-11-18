@@ -1,4 +1,4 @@
-package reservavuelos;
+package pruebas;
 
 import controlador.LoginController;
 import java.time.LocalDateTime;
