@@ -57,7 +57,6 @@ public class PanelAsientos extends javax.swing.JPanel implements Actualizable {
         btnCerrarSesion.addActionListener(e -> cerrarSesion());
     }
 
-    // ---------- Actualizable ----------
     @Override
     public void actualizar() {
         DefaultTableModel modelo = (DefaultTableModel) tblAsientos.getModel();
@@ -97,7 +96,6 @@ public class PanelAsientos extends javax.swing.JPanel implements Actualizable {
         btnPagar.setEnabled(estado == EstadoReserva.CONFIRMADA);
     }
 
-    // ---------- Acciones ----------
     private Reserva obtenerReservaActual() {
         Reserva reserva = ventana.getReservaActual();
         if (reserva == null) {

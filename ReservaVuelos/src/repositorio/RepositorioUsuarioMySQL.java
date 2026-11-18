@@ -161,7 +161,6 @@ public class RepositorioUsuarioMySQL implements Repositorio<Usuario> {
         }
     }
 
-    // Método de apoyo
     public void actualizarEstadoSeguridad(Usuario usuario) {
         Validador.validarObjetoObligatorio(usuario, "Usuario");
         String sql = "UPDATE usuario SET intentos_login = ?, cuenta_bloqueada = ? WHERE id = ?";

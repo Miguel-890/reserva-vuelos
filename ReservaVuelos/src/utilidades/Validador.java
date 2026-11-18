@@ -9,7 +9,7 @@ public class Validador {
     private static final Pattern CORREO
             = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}");
 
-    private Validador() { //Clase de Utilidades: No tiene que ser instanciada
+    private Validador() {
     }
 
     public static String validarAtributoObligatorio(String valor, String nombreAtributo) {

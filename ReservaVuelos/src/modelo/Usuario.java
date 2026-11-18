@@ -42,7 +42,6 @@ public abstract class Usuario {
         this.id = ++contadorId;
     }
 
-    // Constructor de reconstrucción desde MySQL (NO re-hashea ni autogenera id)
     protected Usuario(int id, String primerNombre, String segundoNombre, String primerApellido,
             String segundoApellido, TipoDocumento tipoDocumento, String numeroDocumento,
             String correo, String passwordHash, int intentosLogin, boolean cuentaBloqueada) {

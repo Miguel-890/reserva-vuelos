@@ -15,7 +15,6 @@ public class Administrador extends Usuario {
         this.nivelAcceso = Validador.validarObjetoObligatorio(nivelAcceso, "Nivel de Acceso");
     }
 
-    // Reconstrucción desde MySQL
     public Administrador(int id, String primerNombre, String segundoNombre, String primerApellido,
             String segundoApellido, TipoDocumento tipoDocumento, String numeroDocumento, String correo,
             String passwordHash, int intentosLogin, boolean cuentaBloqueada, NivelAcceso nivelAcceso) {

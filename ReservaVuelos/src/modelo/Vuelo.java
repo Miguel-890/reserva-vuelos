@@ -40,7 +40,6 @@ public class Vuelo implements Iterable<Asiento> {
         this.codigoVuelo = "VU-" + String.format("%04d", ++contadorVuelos);
     }
 
-    // Constructor de reconstrucción desde MySQL (acepta vuelos pasados, conserva código y regenera asientos)
     public Vuelo(String codigoVuelo, String origen, String destino, LocalDateTime fechaHoraSalida,
             TamanoAvion tamanoAvion, double precioBase) {
         this.codigoVuelo = Validador.validarAtributoObligatorio(codigoVuelo, "Código de Vuelo");

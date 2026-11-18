@@ -19,7 +19,6 @@ public class Pasajero extends Usuario {
         this.fechaNacimiento = Validador.exigirFechaNoFutura(fechaNacimiento, "Fecha de Nacimiento");
     }
 
-    // Reconstrucción desde MySQL
     public Pasajero(int id, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido,
             TipoDocumento tipoDocumento, String numeroDocumento, String correo, String passwordHash,
             int intentosLogin, boolean cuentaBloqueada, String nacionalidad, LocalDate fechaNacimiento) {
