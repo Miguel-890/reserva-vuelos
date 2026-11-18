@@ -1,3 +1,3 @@
 db.url=jdbc:mysql://localhost:3306/reservavuelos?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima
-db.usuario=root
-db.password=ProPapu@.1229
+db.usuario=USUARIO
+db.password=CLAVE
