@@ -64,11 +64,9 @@ public class Reserva {
     }
 
     public double calcularTotal() {
-        double total = 0;
-        for (DetalleReserva detalle : detalles) {
-            total += detalle.precio();
-        }
-        return total;
+        return detalles.stream()
+                .mapToDouble(DetalleReserva::precio)
+                .sum();
     }
 
     public boolean confirmar() {
@@ -86,9 +84,7 @@ public class Reserva {
         if (!vuelo.permiteCancelacionReserva()) {
             return false;
         }
-        for (DetalleReserva detalle : detalles) {
-            vuelo.liberarAsiento(detalle.numeroAsiento());
-        }
+        detalles.forEach(detalle -> vuelo.liberarAsiento(detalle.numeroAsiento()));
         estado = EstadoReserva.CANCELADA;
         return true;
     }

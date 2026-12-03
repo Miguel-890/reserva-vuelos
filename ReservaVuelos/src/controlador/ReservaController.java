@@ -1,18 +1,22 @@
 package controlador;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import modelo.Boleta;
+import modelo.EstadoReserva;
 import modelo.MetodoPago;
-import utilidades.Validador;
 import modelo.Pago;
 import modelo.Pasajero;
 import modelo.Reserva;
+import modelo.Rol;
 import modelo.Usuario;
 import modelo.Vuelo;
 import repositorio.Repositorio;
+import utilidades.Validador;
 
 public class ReservaController {
 
@@ -30,14 +34,10 @@ public class ReservaController {
         }
         String buscado = codigoReserva.trim();
 
-        Iterator<Reserva> it = reservas.iterator();
-        while (it.hasNext()) {
-            Reserva actual = it.next();
-            if (actual.getCodigoReserva().equalsIgnoreCase(buscado)) {
-                return actual;
-            }
-        }
-        return null;
+        return reservas.listar().stream()
+                .filter(actual -> actual.getCodigoReserva().equalsIgnoreCase(buscado))
+                .findFirst()
+                .orElse(null);
     }
 
     private Pago buscarPagoPorCodigo(String pagoPorCodigo) {
@@ -46,14 +46,10 @@ public class ReservaController {
         }
         String buscado = pagoPorCodigo.trim();
 
-        Iterator<Pago> it = pagos.iterator();
-        while (it.hasNext()) {
-            Pago actual = it.next();
-            if (actual.getCodigoPago().equalsIgnoreCase(buscado)) {
-                return actual;
-            }
-        }
-        return null;
+        return pagos.listar().stream()
+                .filter(actual -> actual.getCodigoPago().equalsIgnoreCase(buscado))
+                .findFirst()
+                .orElse(null);
     }
 
     private void exigirPuedeOperar(Usuario ejecutor, Reserva reserva) {
@@ -149,29 +145,15 @@ public class ReservaController {
     public List<Reserva> listarReservas(Usuario ejecutor) {
         Validador.validarObjetoObligatorio(ejecutor, "Usuario");
 
-        boolean verTodas;
+        Predicate<Reserva> filtro = switch (ejecutor.obtenerRol()) {
+            case AGENTE_VENTAS -> reserva -> true;
+            case PASAJERO -> reserva -> reserva.getPasajero().getId() == ejecutor.getId();
+            default -> throw new SecurityException("Acceso denegado");
+        };
 
-        switch (ejecutor.obtenerRol()) {
-            case AGENTE_VENTAS:
-                verTodas = true;
-                break;
-            case PASAJERO:
-                verTodas = false;
-                break;
-            default:
-                throw new SecurityException("Acceso denegado");
-        }
-
-        List<Reserva> resultado = new ArrayList<>();
-        Iterator<Reserva> it = reservas.iterator();
-
-        while (it.hasNext()) {
-            Reserva actual = it.next();
-            if (verTodas || actual.getPasajero().getId() == ejecutor.getId()) {
-                resultado.add(actual);
-            }
-        }
-        return resultado;
+        return reservas.listar().stream()
+                .filter(filtro)
+                .toList();
     }
 
     public Boleta emitirBoleta(Usuario ejecutor, String codigoPago) {
@@ -206,4 +188,17 @@ public class ReservaController {
         return null;
     }
 
+    public Map<String, Double> calcularTotalRecaudadoPorVuelo(Usuario ejecutor) {
+        Validador.validarObjetoObligatorio(ejecutor, "Usuario");
+        if (ejecutor.obtenerRol() != Rol.AGENTE_VENTAS && ejecutor.obtenerRol() != Rol.ADMINISTRADOR) {
+            throw new SecurityException("Acceso denegado");
+        }
+
+        return reservas.listar().stream()
+                .filter(reserva -> reserva.getEstado() == EstadoReserva.PAGADA)
+                .collect(Collectors.groupingBy(
+                        reserva -> reserva.getVuelo().getCodigoVuelo(),
+                        Collectors.summingDouble(Reserva::calcularTotal)
+                ));
+    }
 }

@@ -166,14 +166,8 @@ public class Vuelo implements Iterable<Asiento> {
     }
 
     public boolean tieneAsientosReservados() {
-        Iterator<Asiento> it = asientos.iterator();
-        while (it.hasNext()) {
-            Asiento actual = it.next();
-            if (!actual.isDisponible()) {
-                return true;
-            }
-        }
-        return false;
+        return asientos.stream()
+                .anyMatch(asiento -> !asiento.isDisponible());
     }
 
     public boolean puedeEliminarse() {

@@ -1,10 +1,9 @@
 package controlador;
 
-import utilidades.Validador;
-import java.util.Iterator;
 import modelo.Rol;
 import modelo.Usuario;
 import repositorio.Repositorio;
+import utilidades.Validador;
 
 public class LoginController {
 
@@ -66,13 +65,9 @@ public class LoginController {
         }
         String buscado = correo.trim().toLowerCase();
 
-        Iterator<Usuario> it = usuarios.iterator();
-        while (it.hasNext()) {
-            Usuario actual = it.next();
-            if (actual.getCorreo().equals(buscado)) {
-                return actual;
-            }
-        }
-        return null;
+        return usuarios.listar().stream()
+                .filter(actual -> actual.getCorreo().equals(buscado))
+                .findFirst()
+                .orElse(null);
     }
 }

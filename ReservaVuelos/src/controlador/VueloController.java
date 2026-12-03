@@ -1,6 +1,5 @@
 package controlador;
 
-import java.util.Iterator;
 import java.util.List;
 import modelo.Rol;
 import modelo.Usuario;
@@ -51,13 +50,9 @@ public class VueloController {
         }
         String buscado = codigoVuelo.trim();
 
-        Iterator<Vuelo> it = vuelos.iterator();
-        while (it.hasNext()) {
-            Vuelo actual = it.next();
-            if (actual.getCodigoVuelo().equalsIgnoreCase(buscado)) {
-                return actual;
-            }
-        }
-        return null;
+        return vuelos.listar().stream()
+                .filter(actual -> actual.getCodigoVuelo().equalsIgnoreCase(buscado))
+                .findFirst()
+                .orElse(null);
     }
 }
