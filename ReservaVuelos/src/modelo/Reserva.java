@@ -66,7 +66,7 @@ public class Reserva {
     public double calcularTotal() {
         double total = 0;
         for (DetalleReserva detalle : detalles) {
-            total += detalle.getPrecio();
+            total += detalle.precio();
         }
         return total;
     }
@@ -87,7 +87,7 @@ public class Reserva {
             return false;
         }
         for (DetalleReserva detalle : detalles) {
-            vuelo.liberarAsiento(detalle.getNumeroAsiento());
+            vuelo.liberarAsiento(detalle.numeroAsiento());
         }
         estado = EstadoReserva.CANCELADA;
         return true;
